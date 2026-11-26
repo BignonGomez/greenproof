@@ -49,7 +49,7 @@
   /* Bandeau média : pause / lecture (image animée ou vidéo) */
   const band = $('.band');
   const pauseBtn = $('#bandPause');
-  pauseBtn.addEventListener('click', () => {
+  if (band && pauseBtn) pauseBtn.addEventListener('click', () => {
     const paused = band.classList.toggle('is-paused');
     const video = $('video', band);
     if (video) paused ? video.pause() : video.play();

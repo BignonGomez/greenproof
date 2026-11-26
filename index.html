@@ -24,7 +24,7 @@
 
       <nav class="nav__links" id="navLinks" aria-label="Navigation principale">
         <a href="#" class="is-active">Accueil</a>
-        <a href="#catalogue">Catalogue</a>
+        <a href="catalogue.html">Catalogue</a>
         <a href="#carte">Carte</a>
         <a href="#indicateurs">Indicateurs</a>
         <a href="#ressources">Ressources</a>
@@ -47,7 +47,20 @@
         <h1 class="hero__title reveal">Des données environnementales fiables, au même endroit</h1>
         <div class="hero__side reveal" style="--d:.1s">
           <p>ONG, chercheurs, étudiants ou institutions : trouvez, comprenez et utilisez des données vérifiées, et voyez si les actions de restauration et de conservation fonctionnent.</p>
-          <a href="#catalogue" class="btn btn--white">Explorer le catalogue <i class="arrow"></i></a>
+          <form class="search" action="catalogue.html" method="get" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+            <label for="homeQ" class="sr-only">Rechercher un jeu de données</label>
+            <input id="homeQ" name="q" type="search" placeholder="Forêt, eau, Abomey-Calavi…" autocomplete="off" />
+            <button type="submit" class="search__btn" aria-label="Rechercher"><i class="arrow"></i></button>
+          </form>
+          <div class="quick">
+            <span>Thèmes :</span>
+            <a href="catalogue.html?theme=For%C3%AAts+et+couvert+arbor%C3%A9">Forêts</a>
+            <a href="catalogue.html?theme=Biodiversit%C3%A9">Biodiversité</a>
+            <a href="catalogue.html?theme=Eau">Eau</a>
+            <a href="catalogue.html?theme=Sols">Sols</a>
+            <a href="catalogue.html?theme=Climat">Climat</a>
+          </div>
         </div>
       </div>
     </section>
@@ -145,7 +158,7 @@
               <span class="pcard__icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
               <h3>Catalogue de données</h3>
               <p>Recherchez par thème, territoire, période, format, source, statut ou licence. Chaque jeu de données dispose d'une fiche détaillée : origine, méthode, unités, limites et conditions de réutilisation.</p>
-              <a href="#catalogue" class="btn btn--lime">Explorer le catalogue <i class="arrow"></i></a>
+              <a href="catalogue.html" class="btn btn--lime">Explorer le catalogue <i class="arrow"></i></a>
             </div>
           </article>
           <article class="pcard" id="carte" style="--i:1">
@@ -274,33 +287,19 @@
       </div>
     </section>
 
-    <!-- ============ PILOTE (blog cards) ============ -->
+    <!-- ============ DERNIÈRES DONNÉES (blog cards) ============ -->
     <section class="blog" id="pilote">
       <div class="container">
         <header class="blog__head reveal">
           <div>
-            <span class="tag">Pilote</span>
-            <h2>Premiers jeux de données</h2>
-            <p>Au moins trois jeux de données seront publiés avant l'ouverture à la contribution.</p>
+            <span class="tag">Catalogue</span>
+            <h2>Dernières données publiées</h2>
+            <p>Pour le pilote, au moins trois jeux de données seront publiés avant l'ouverture à la contribution.</p>
           </div>
-          <a href="#catalogue" class="btn btn--lime">Voir le catalogue <i class="arrow"></i></a>
+          <a href="catalogue.html" class="btn btn--lime">Voir tout le catalogue <i class="arrow"></i></a>
         </header>
-        <div class="blog__grid">
-          <a href="#catalogue" class="post reveal">
-            <figure><img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&q=75" alt="Jeune plant tenu dans les mains" loading="lazy" /><i class="post__go arrow"></i></figure>
-            <h3>Suivi des plantations d'alignement à Abomey-Calavi</h3>
-            <span class="post__meta">Jeu de terrain · Sous réserve de confirmation des droits de partage</span>
-          </a>
-          <a href="#catalogue" class="post reveal" style="--d:.08s">
-            <figure><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=75" alt="Forêt dense" loading="lazy" /><i class="post__go arrow"></i></figure>
-            <h3>Couverture forestière Global Forest Change</h3>
-            <span class="post__meta">Jeu ouvert référencé · Avec licence et attribution</span>
-          </a>
-          <a href="#catalogue" class="post reveal" style="--d:.16s">
-            <figure><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=75" alt="Vue aérienne de paysages" loading="lazy" /><i class="post__go arrow"></i></figure>
-            <h3>Second jeu ouvert référencé</h3>
-            <span class="post__meta">Jeu ouvert référencé · À confirmer</span>
-          </a>
+        <div class="blog__grid" id="latest">
+          <!-- Rempli par assets/js/home.js à partir de assets/data/datasets.js -->
         </div>
       </div>
     </section>
@@ -377,7 +376,7 @@
           <h4>Plateforme</h4>
           <ul>
             <li><a href="#" class="is-active">Accueil</a></li>
-            <li><a href="#catalogue">Catalogue</a></li>
+            <li><a href="catalogue.html">Catalogue</a></li>
             <li><a href="#carte">Carte</a></li>
             <li><a href="#indicateurs">Indicateurs</a></li>
             <li><a href="#ressources">Ressources</a></li>
@@ -413,6 +412,8 @@
     </div>
   </footer>
 
+  <script src="assets/data/datasets.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>
