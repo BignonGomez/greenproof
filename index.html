@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenProof — Données environnementales fiables</title>
+  <meta name="description" content="GreenProof permet à chacun de trouver, comprendre et utiliser des données environnementales fiables, et de voir si les actions de restauration et de conservation fonctionnent." />
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="logo" aria-label="GreenProof — Accueil">
+        <!-- Logo : remplacer assets/img/logo.svg par votre fichier -->
+        <img class="logo__img" src="assets/img/logo.svg" alt="" width="32" height="32" />
+        <span class="logo__text">GreenProof</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Navigation principale">
+        <a href="#" class="is-active">Accueil</a>
+        <a href="#catalogue">Catalogue</a>
+        <a href="#carte">Carte</a>
+        <a href="#indicateurs">Indicateurs</a>
+        <a href="#ressources">Ressources</a>
+        <a href="#apropos">À propos</a>
+        <a href="#contribuer" class="btn btn--lime nav__cta-mobile">Contribuer <i class="arrow"></i></a>
+      </nav>
+
+      <a href="#contribuer" class="btn btn--lime nav__cta">Contribuer <i class="arrow"></i></a>
+
+      <button class="nav__burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <h1 class="hero__title reveal">Des données environnementales fiables, au même endroit</h1>
+        <div class="hero__side reveal" style="--d:.1s">
+          <p>ONG, chercheurs, étudiants ou institutions : trouvez, comprenez et utilisez des données vérifiées, et voyez si les actions de restauration et de conservation fonctionnent.</p>
+          <a href="#catalogue" class="btn btn--white">Explorer le catalogue <i class="arrow"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MEDIA BAND + STATS ============ -->
+    <section class="band" aria-label="Chiffres clés">
+      <div class="band__media" id="bandMedia">
+        <!-- Pour une vidéo : remplacer l'img par
+             <video src="assets/video/hero.mp4" autoplay muted loop playsinline></video> -->
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=2000&q=80" alt="Vue aérienne de collines verdoyantes" />
+      </div>
+      <button class="band__pause" id="bandPause" aria-label="Mettre en pause l'animation">
+        <svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+        <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="band__stats">
+        <div class="stat">
+          <strong><span data-count="6">0</span></strong>
+          <p>Étapes de contrôle avant toute publication. Aucune donnée n'est publiée automatiquement.</p>
+        </div>
+        <div class="stat">
+          <strong><span data-count="3">0</span>+</strong>
+          <p>Jeux de données documentés publiés avant l'ouverture du pilote.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE : publics ============ -->
+    <section class="logos" aria-label="À qui s'adresse la plateforme">
+      <div class="logos__track">
+        <div class="logos__set">
+          <span class="plogo"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5m1-5c3 0 5 2 5 4"/></svg>ONG et associations</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Chercheurs et laboratoires</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg>Universités et étudiants</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10m14 11V10M9 21v-7m6 7v-7M3 10l9-6 9 6z"/></svg>Institutions publiques</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M3 12l4-4 4 3 5-5 5 4M3 20h18"/></svg>Bailleurs et partenaires</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M9 20l-6-3V4l6 3 6-3 6 3v13l-6-3-6 3zM9 7v13m6-16v13"/></svg>Experts et bureaux d'études</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Zm0 0 7-7"/></svg>Citoyens et communautés</span>
+        </div>
+        <div class="logos__set" aria-hidden="true">
+          <span class="plogo"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5m1-5c3 0 5 2 5 4"/></svg>ONG et associations</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Chercheurs et laboratoires</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg>Universités et étudiants</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10m14 11V10M9 21v-7m6 7v-7M3 10l9-6 9 6z"/></svg>Institutions publiques</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M3 12l4-4 4 3 5-5 5 4M3 20h18"/></svg>Bailleurs et partenaires</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M9 20l-6-3V4l6 3 6-3 6 3v13l-6-3-6 3zM9 7v13m6-16v13"/></svg>Experts et bureaux d'études</span>
+          <span class="plogo"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Zm0 0 7-7"/></svg>Citoyens et communautés</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="apropos">
+      <div class="container">
+        <div class="about__top">
+          <span class="tag reveal">Pourquoi GreenProof</span>
+          <div class="reveal" style="--d:.1s">
+            <p class="lead">Inventaires, mesures de terrain, images satellitaires, relevés GPS, rapports, observations communautaires : les informations sur l'environnement sont dispersées, rarement documentées, et le suivi des projets se limite souvent au décompte des activités. GreenProof rassemble ces données, précise leur source, leur méthode et leurs limites, et aide à mesurer les effets écologiques réels.</p>
+            <a href="#principes" class="btn btn--lime">Nos principes <i class="arrow"></i></a>
+          </div>
+        </div>
+        <div class="about__bottom">
+          <figure class="about__img reveal">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900&q=80" alt="Vallée de montagne dans la brume" loading="lazy" />
+          </figure>
+          <div class="features">
+            <article class="feature reveal">
+              <span class="feature__icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span>
+              <h3>Trouver</h3>
+              <p>Un catalogue où chaque jeu de données est décrit : source, date, méthode, licence et limites.</p>
+            </article>
+            <article class="feature feature--offset reveal" style="--d:.1s">
+              <span class="feature__icon"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <h3>Voir</h3>
+              <p>Des cartes et des graphiques qui rendent les données lisibles en quelques secondes.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESPACES DU SITE (stacked sticky cards) ============ -->
+    <section class="programs" id="plateforme">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="tag">La plateforme</span>
+          <h2>Observer, comprendre, mesurer, agir</h2>
+          <p>Quatre espaces pour passer du fichier brut à la décision. La consultation des contenus publics ne demande pas de compte.</p>
+        </header>
+
+        <div class="stack">
+          <article class="pcard" id="catalogue" style="--i:0">
+            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200&q=80" alt="Mains tenant de la terre et une jeune pousse" loading="lazy" />
+            <div class="pcard__body">
+              <span class="pcard__icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+              <h3>Catalogue de données</h3>
+              <p>Recherchez par thème, territoire, période, format, source, statut ou licence. Chaque jeu de données dispose d'une fiche détaillée : origine, méthode, unités, limites et conditions de réutilisation.</p>
+              <a href="#catalogue" class="btn btn--lime">Explorer le catalogue <i class="arrow"></i></a>
+            </div>
+          </article>
+          <article class="pcard" id="carte" style="--i:1">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80" alt="Paysage de vallée, forêts et montagnes" loading="lazy" />
+            <div class="pcard__body">
+              <span class="pcard__icon"><svg viewBox="0 0 24 24"><path d="M9 20l-6-3V4l6 3 6-3 6 3v13l-6-3-6 3zM9 7v13m6-16v13"/></svg></span>
+              <h3>Carte interactive</h3>
+              <p>Activez et superposez des couches thématiques. La source et la date de chaque couche restent toujours visibles.</p>
+              <a href="#carte" class="btn btn--lime">Ouvrir la carte <i class="arrow"></i></a>
+            </div>
+          </article>
+          <article class="pcard" id="indicateurs" style="--i:2">
+            <img src="https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?w=1200&q=80" alt="Lumière du soleil à travers une forêt" loading="lazy" />
+            <div class="pcard__body">
+              <span class="pcard__icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg></span>
+              <h3>Indicateurs</h3>
+              <p>Suivez l'évolution des mesures environnementales dans le temps, comme le taux de survie des plantations ou la perte annuelle de couvert arboré, chacune avec sa définition, son unité et sa source.</p>
+              <a href="#indicateurs" class="btn btn--lime">Voir les indicateurs <i class="arrow"></i></a>
+            </div>
+          </article>
+          <article class="pcard" id="ressources" style="--i:3">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&q=80" alt="Pelle de jardinage dans un échantillon de sol" loading="lazy" />
+            <div class="pcard__body">
+              <span class="pcard__icon"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13M8 7h7"/></svg></span>
+              <h3>Ressources</h3>
+              <p>Guides, glossaire, protocoles de terrain et publications référencées pour apprendre, comparer et exploiter les données avec rigueur.</p>
+              <a href="#ressources" class="btn btn--lime">Parcourir les ressources <i class="arrow"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTRIBUER (dark + scrolling gallery) ============ -->
+    <section class="join" id="contribuer">
+      <div class="container join__grid">
+        <div class="join__text reveal">
+          <span class="tag tag--dark">Contribuer</span>
+          <h2>Partagez vos données, nous les rendons utiles</h2>
+          <p>Organisations, laboratoires, universités : déposez vos jeux de données grâce à un parcours guidé. Vous recevez un identifiant et suivez leur statut à chaque étape.</p>
+          <div class="join__feature">
+            <span class="join__icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div>
+              <h3>Contrôlées avant toute publication</h3>
+              <p>Chaque contribution est vérifiée. Les données sensibles, comme les positions précises d'espèces menacées, ne sont pas publiées par défaut.</p>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn--lime">Déposer des données <i class="arrow"></i></a>
+        </div>
+
+        <div class="gallery" aria-hidden="true">
+          <div class="gallery__col">
+            <div class="gallery__track">
+              <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=500&q=70" alt="" loading="lazy" />
+              <!-- duplicata pour boucle infinie -->
+              <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=500&q=70" alt="" loading="lazy" />
+            </div>
+          </div>
+          <div class="gallery__col gallery__col--down">
+            <div class="gallery__track">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=500&q=70" alt="" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=70" alt="" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PUBLICATION (glass cards over image) ============ -->
+    <section class="glass" id="publication" aria-label="Comment une donnée est publiée">
+      <div class="glass__bg" aria-hidden="true"></div>
+      <div class="glass__cards">
+        <article class="gcard" style="--i:0">
+          <span class="gcard__icon">1</span>
+          <span class="gcard__kicker">Comment une donnée est publiée</span>
+          <h3>Soumission</h3>
+          <p>Le contributeur dépose ses données via le parcours guidé et reçoit un identifiant pour suivre leur statut.</p>
+        </article>
+        <article class="gcard" style="--i:1">
+          <span class="gcard__icon">2</span>
+          <span class="gcard__kicker">Étape 2 sur 6</span>
+          <h3>Contrôle administratif</h3>
+          <p>Vérification de la source, des droits de partage et de la licence.</p>
+        </article>
+        <article class="gcard" style="--i:2">
+          <span class="gcard__icon">3</span>
+          <span class="gcard__kicker">Étape 3 sur 6</span>
+          <h3>Contrôle technique</h3>
+          <p>Format, unités, coordonnées et doublons sont contrôlés.</p>
+        </article>
+        <article class="gcard" style="--i:3">
+          <span class="gcard__icon">4</span>
+          <span class="gcard__kicker">Étape 4 sur 6</span>
+          <h3>Revue scientifique</h3>
+          <p>La méthode, la cohérence des résultats et les limites sont évaluées.</p>
+        </article>
+        <article class="gcard" style="--i:4">
+          <span class="gcard__icon">5</span>
+          <span class="gcard__kicker">Étape 5 sur 6</span>
+          <h3>Publication</h3>
+          <p>Publique, restreinte ou privée, avec ou sans réserve. Chaque jeu affiche son statut : validé, publié avec réserve, en cours de vérification ou accès restreint.</p>
+        </article>
+        <article class="gcard" style="--i:5">
+          <span class="gcard__icon">6</span>
+          <span class="gcard__kicker">Étape 6 sur 6</span>
+          <h3>Suivi</h3>
+          <p>Correction, mise à jour ou retrait, avec un historique toujours conservé.</p>
+          <a href="#contribuer" class="btn btn--lime btn--sm">Contribuer <i class="arrow"></i></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PILOTE (blog cards) ============ -->
+    <section class="blog" id="pilote">
+      <div class="container">
+        <header class="blog__head reveal">
+          <div>
+            <span class="tag">Pilote</span>
+            <h2>Premiers jeux de données</h2>
+            <p>Au moins trois jeux de données seront publiés avant l'ouverture à la contribution.</p>
+          </div>
+          <a href="#catalogue" class="btn btn--lime">Voir le catalogue <i class="arrow"></i></a>
+        </header>
+        <div class="blog__grid">
+          <a href="#catalogue" class="post reveal">
+            <figure><img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&q=75" alt="Jeune plant tenu dans les mains" loading="lazy" /><i class="post__go arrow"></i></figure>
+            <h3>Suivi des plantations d'alignement à Abomey-Calavi</h3>
+            <span class="post__meta">Jeu de terrain · Sous réserve de confirmation des droits de partage</span>
+          </a>
+          <a href="#catalogue" class="post reveal" style="--d:.08s">
+            <figure><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=75" alt="Forêt dense" loading="lazy" /><i class="post__go arrow"></i></figure>
+            <h3>Couverture forestière Global Forest Change</h3>
+            <span class="post__meta">Jeu ouvert référencé · Avec licence et attribution</span>
+          </a>
+          <a href="#catalogue" class="post reveal" style="--d:.16s">
+            <figure><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=75" alt="Vue aérienne de paysages" loading="lazy" /><i class="post__go arrow"></i></figure>
+            <h3>Second jeu ouvert référencé</h3>
+            <span class="post__meta">Jeu ouvert référencé · À confirmer</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="tag">FAQ</span>
+          <h2>Réponses à vos questions</h2>
+          <p>Ce que fait la plateforme, et ce qu'elle ne fait pas.</p>
+        </header>
+        <div class="faq__grid">
+          <figure class="faq__img reveal">
+            <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=900&q=80" alt="Paysage verdoyant" loading="lazy" />
+            <figcaption class="faq__help">
+              <strong>D'autres questions ?</strong>
+              <span>Notre équipe vous répond</span>
+              <a href="#contact" class="btn btn--lime btn--sm">Nous écrire <i class="arrow"></i></a>
+            </figcaption>
+          </figure>
+          <div class="faq__list reveal" style="--d:.1s">
+            <details name="faq" open>
+              <summary>À qui s'adresse GreenProof ?</summary>
+              <p>Aux ONG et associations, chercheurs et laboratoires, universités et étudiants, institutions publiques, bailleurs et partenaires, experts et bureaux d'études, ainsi qu'aux citoyens et communautés qui veulent accéder à des informations compréhensibles et contribuer de façon encadrée.</p>
+            </details>
+            <details name="faq">
+              <summary>Faut-il un compte pour consulter les données ?</summary>
+              <p>Non. La consultation des contenus publics ne demande pas de compte. Le site est disponible en français et en anglais, et conçu pour le téléphone et les connexions lentes.</p>
+            </details>
+            <details name="faq">
+              <summary>Les données publiées sont-elles fiables ?</summary>
+              <p>Chaque contribution passe par des contrôles administratifs, techniques et scientifiques, et chaque jeu affiche son statut de validation, ses limites et ses incertitudes. La plateforme n'est toutefois pas une garantie automatique de qualité scientifique pour tout fichier déposé.</p>
+            </details>
+            <details name="faq">
+              <summary>GreenProof réalise-t-elle des projets de terrain ?</summary>
+              <p>Non. GreenProof n'est pas une ONG qui exécute des plantations ou des travaux de restauration. Elle offre aux acteurs un espace pour documenter leurs interventions, suivre leur évolution et comparer des résultats dans des conditions explicites. Elle n'attribue jamais automatiquement un changement écologique à une intervention.</p>
+            </details>
+            <details name="faq">
+              <summary>Remplace-t-elle les plateformes existantes comme GBIF ?</summary>
+              <p>Non. Elle référence, exploite ou complète les plateformes spécialisées existantes, dans le respect de leurs conditions d'utilisation.</p>
+            </details>
+            <details name="faq">
+              <summary>Quand la plateforme ouvrira-t-elle ?</summary>
+              <p>Le projet est en phase de conception. Une ouverture contrôlée du pilote est visée vers août 2027 (hypothèse), en commençant par le Bénin et l'Afrique de l'Ouest, sans limiter les données, les partenaires ou les utilisateurs à cette région.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta__inner reveal">
+          <span class="tag tag--dark">Nous rejoindre</span>
+          <h2>Construisons ensemble la preuve par les données</h2>
+          <p>Organisation, laboratoire, université, chercheur, expert SIG ou évaluateur scientifique : partagez vos données, devenez partenaire ou aidez-nous à valider les contributions.</p>
+          <a href="mailto:contact@green-proof.org" class="btn btn--lime">Nous contacter <i class="arrow"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="fbox fbox--intro">
+          <p><strong>Observer • Comprendre • Mesurer • Agir</strong><br />Des données environnementales fiables, traçables et utiles à la décision.</p>
+          <a href="#contribuer" class="btn btn--lime btn--sm">Contribuer <i class="arrow"></i></a>
+        </div>
+        <div class="fbox">
+          <h4>Plateforme</h4>
+          <ul>
+            <li><a href="#" class="is-active">Accueil</a></li>
+            <li><a href="#catalogue">Catalogue</a></li>
+            <li><a href="#carte">Carte</a></li>
+            <li><a href="#indicateurs">Indicateurs</a></li>
+            <li><a href="#ressources">Ressources</a></li>
+            <li><a href="#contribuer">Contribuer</a></li>
+            <li><a href="#apropos">À propos</a></li>
+          </ul>
+        </div>
+        <div class="fbox" id="principes">
+          <h4>Nos principes</h4>
+          <ul>
+            <li>Traçabilité et transparence</li>
+            <li>Rigueur scientifique</li>
+            <li>Données FAIR</li>
+            <li>Respect des communautés (CARE)</li>
+            <li>Interopérabilité et formats ouverts</li>
+            <li>Accessibilité et sobriété</li>
+          </ul>
+        </div>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v1.6c.6-1 1.9-1.8 3.5-1.8 3 0 3.5 2 3.5 4.6V20h-4v-5.6c0-1.3 0-3-1.8-3S13 12.8 13 14.3V20h-3z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__bar">
+        <span>© <span id="year"></span> GreenProof · Projet en conception · FR / EN</span>
+        <a href="mailto:contact@green-proof.org">contact@green-proof.org</a>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">
+      <span class="wordmark__text">GREENPROOF</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
