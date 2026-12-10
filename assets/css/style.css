@@ -1262,3 +1262,94 @@ mark { background: var(--lime); color: inherit; border-radius: 3px; padding: 0 2
   .done__actions .btn { width: 100%; justify-content: center; }
 }
 .wnav .btn[hidden] { display: none; }
+
+/* =========================================================
+   Page À propos
+   ========================================================= */
+.pillars { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.pillars li { padding: 28px 24px 8px 0; display: grid; gap: 8px; align-content: start; }
+.pillars li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+.pillars__n { font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pillars h3 { font-size: clamp(24px, 2.4vw, 32px); }
+.pillars p { color: var(--muted); font-size: 14.5px; }
+
+.why { margin-top: 72px; align-items: center; }
+.why__title { font-size: clamp(26px, 3vw, 36px); margin-bottom: 20px; }
+.why__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.why__list li { position: relative; padding: 14px 0 14px 34px; border-top: 1px solid var(--line); font-size: 16px; }
+.why__list li:last-child { border-bottom: 1px solid var(--line); }
+.why__list li::before {
+  content: ""; position: absolute; left: 0; top: 18px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f3a22' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 12h8'/%3E%3C/svg%3E") center/12px no-repeat;
+}
+
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.nots { padding: 100px 0; }
+.nots__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+.nots h2 { font-size: clamp(32px, 3.8vw, 46px); margin: 18px 0 16px; }
+.nots__grid > div > p { opacity: .85; max-width: 440px; }
+.nots__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.nots__list li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; padding: 20px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); }
+.nots__list span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--forest); font-size: 20px; font-weight: 700; line-height: 1; }
+.nots__list p { opacity: .88; font-size: 15px; }
+.nots__list strong { color: var(--white); opacity: 1; }
+
+.roles .proto { grid-template-columns: 64px 1fr; }
+.gov-rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+.gov-rules div { background: var(--mint); padding: 20px; display: grid; gap: 6px; align-content: start; }
+.gov-rules strong { font-size: 15px; }
+.gov-rules span { font-size: 13.5px; color: var(--muted); }
+#gouvernance .proto { background: var(--white); border: 1px solid var(--line); }
+
+.roadmap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.roadmap li { position: relative; background: var(--white); padding: 34px 22px 24px; display: grid; gap: 8px; align-content: start; border-top: 4px solid #cfd6c2; }
+.roadmap li::before { content: ""; position: absolute; top: -12px; left: 22px; width: 20px; height: 20px; border-radius: 50%; background: var(--white); border: 4px solid #cfd6c2; }
+.roadmap .is-now { border-top-color: var(--forest); }
+.roadmap .is-now::before { border-color: var(--forest); background: var(--lime); }
+.roadmap__when { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.roadmap h3 { font-size: 19px; }
+.roadmap p { font-size: 14px; color: var(--muted); }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.facts div { background: var(--forest); color: var(--white); padding: 22px; display: grid; gap: 4px; align-content: start; }
+.facts span { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; opacity: .7; }
+.facts strong { font-size: 19px; }
+.facts small { font-size: 13px; opacity: .75; }
+
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.person { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 24px; border: 1px solid var(--line); background: var(--white); align-items: start; }
+.person__avatar { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: var(--lime); font-weight: 700; font-size: 20px; }
+.person--open { border-style: dashed; border-color: #b9c1ad; background: #fafcf6; }
+.person--open .person__avatar { background: var(--mint); color: var(--forest); font-size: 28px; font-weight: 500; }
+.person__role { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.person h3 { font-size: 19px; margin: 4px 0 6px; }
+.person p { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.person .linkbtn { font-size: 14px; }
+
+.partners { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 16px; padding: 28px; background: var(--mint); }
+.partners h3 { font-size: 20px; margin-bottom: 4px; }
+.partners p { color: var(--muted); max-width: 620px; font-size: 14.5px; }
+
+@media (max-width: 1024px) {
+  .principles, .team { grid-template-columns: 1fr 1fr; }
+  .gov-rules, .roadmap { grid-template-columns: 1fr 1fr; }
+  .roadmap { row-gap: 28px; }
+}
+@media (max-width: 860px) {
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .pillars li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .pillars li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .nots__grid { grid-template-columns: 1fr; gap: 32px; }
+  .facts { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .principles, .team, .gov-rules, .roadmap { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; }
+  .pillars li, .pillars li + li { padding: 22px 0 6px; border-left: 0; }
+  .pillars li + li { border-top: 1px solid var(--line); }
+  .why { margin-top: 48px; }
+  .nots { padding: 72px 0; }
+  .person { grid-template-columns: 52px 1fr; padding: 20px; }
+  .person__avatar { width: 52px; height: 52px; font-size: 17px; }
+}
