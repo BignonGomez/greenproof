@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carte — GreenProof</title>
+  <meta name="description" content="Carte interactive GreenProof : couches de données environnementales activables, avec la source et la date de chaque couche." />
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="page-carte">
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="logo" aria-label="GreenProof — Accueil">
+        <img class="logo__img" src="assets/img/logo.svg" alt="" width="32" height="32" />
+        <span class="logo__text">GreenProof</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="carte.html" class="is-active" aria-current="page">Carte</a>
+        <a href="index.html#indicateurs">Indicateurs</a>
+        <a href="index.html#ressources">Ressources</a>
+        <a href="index.html#apropos">À propos</a>
+        <a href="index.html#contribuer" class="btn btn--lime nav__cta-mobile">Contribuer <i class="arrow"></i></a>
+      </nav>
+
+      <a href="index.html#contribuer" class="btn btn--lime nav__cta">Contribuer <i class="arrow"></i></a>
+
+      <button class="nav__burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ EN-TÊTE ============ -->
+    <section class="hero hero--page hero--compact">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="reveal">
+            <span class="tag">Carte</span>
+            <h1 class="hero__title hero__title--page">Carte interactive</h1>
+          </div>
+          <div class="hero__side reveal" style="--d:.1s">
+            <p>Activez et superposez des couches thématiques. La source, la date et le statut de chaque couche restent toujours visibles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice" role="note">
+      <div class="container notice__inner">
+        <span class="badge badge--demo">DÉMO</span>
+        <p>Carte en démonstration. Les couches marquées <strong>DÉMO</strong> sont fictives. La couche de perte de couvert arboré utilise les tuiles officielles <strong>Global Forest Change</strong>.</p>
+      </div>
+    </div>
+
+    <!-- ============ CARTE ============ -->
+    <section class="mapapp" aria-label="Carte interactive">
+      <aside class="layers" id="layersPanel" aria-label="Couches">
+        <div class="layers__head">
+          <div>
+            <h2>Couches</h2>
+            <p class="layers__count" id="layersCount" aria-live="polite">—</p>
+          </div>
+          <button type="button" class="filters__close layers__close" id="layersClose" aria-label="Fermer le panneau des couches">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="basemaps" role="radiogroup" aria-label="Fond de carte" id="basemaps"></div>
+
+        <div class="layers__list" id="layersList"></div>
+
+        <p class="layers__foot">Les positions précises d'espèces menacées ne sont jamais affichées.</p>
+      </aside>
+      <div class="filters__backdrop" id="layersBackdrop" hidden></div>
+
+      <div class="map-wrap">
+        <div id="map" class="map" role="region" aria-label="Carte"></div>
+        <button type="button" class="btn btn--white btn--sm map__layers-btn" id="layersOpen" aria-controls="layersPanel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+          Couches <span class="count-pill" id="layersPill">0</span>
+        </button>
+        <div class="map__sources" id="mapSources" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ LIRE LA CARTE ============ -->
+    <section class="statuses">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="tag">Lire la carte</span>
+          <h2>Une carte qui dit d'où elle vient</h2>
+          <p>Chaque couche est reliée à une fiche du catalogue, avec sa méthode, ses unités et ses limites.</p>
+        </header>
+        <div class="status-grid status-grid--3">
+          <article class="status-card reveal">
+            <span class="feature__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3>Source et date visibles</h3>
+            <p>Le producteur, la date de mise à jour et le statut de validation s'affichent pour chaque couche active, sous la carte et dans chaque info-bulle.</p>
+          </article>
+          <article class="status-card reveal" style="--d:.08s">
+            <span class="feature__icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span>
+            <h3>Données sensibles protégées</h3>
+            <p>Les observations d'espèces menacées sont agrégées en mailles : leurs positions précises ne sont jamais publiées par défaut.</p>
+          </article>
+          <article class="status-card reveal" style="--d:.16s">
+            <span class="feature__icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg></span>
+            <h3>Comparer avec prudence</h3>
+            <p>Une carte montre ce qui a été mesuré, pas ce qui l'a causé : la plateforme n'attribue jamais automatiquement un changement à une intervention.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta__inner reveal">
+          <span class="tag tag--dark">Contribuer</span>
+          <h2>Vous avez des données géolocalisées ?</h2>
+          <p>Relevés GPS, inventaires, observations de terrain : déposez-les, nous les contrôlons, puis elles rejoignent la carte avec leur source et leur date.</p>
+          <a href="index.html#contribuer" class="btn btn--lime">Déposer des données <i class="arrow"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="fbox fbox--intro">
+          <p><strong>Observer • Comprendre • Mesurer • Agir</strong><br />Des données environnementales fiables, traçables et utiles à la décision.</p>
+          <a href="index.html#contribuer" class="btn btn--lime btn--sm">Contribuer <i class="arrow"></i></a>
+        </div>
+        <div class="fbox">
+          <h4>Plateforme</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="catalogue.html">Catalogue</a></li>
+            <li><a href="carte.html" class="is-active">Carte</a></li>
+            <li><a href="index.html#indicateurs">Indicateurs</a></li>
+            <li><a href="index.html#ressources">Ressources</a></li>
+            <li><a href="index.html#contribuer">Contribuer</a></li>
+            <li><a href="index.html#apropos">À propos</a></li>
+          </ul>
+        </div>
+        <div class="fbox">
+          <h4>Nos principes</h4>
+          <ul>
+            <li>Traçabilité et transparence</li>
+            <li>Rigueur scientifique</li>
+            <li>Données FAIR</li>
+            <li>Respect des communautés (CARE)</li>
+            <li>Interopérabilité et formats ouverts</li>
+            <li>Accessibilité et sobriété</li>
+          </ul>
+        </div>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v1.6c.6-1 1.9-1.8 3.5-1.8 3 0 3.5 2 3.5 4.6V20h-4v-5.6c0-1.3 0-3-1.8-3S13 12.8 13 14.3V20h-3z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__bar">
+        <span>© <span id="year"></span> GreenProof · Projet en conception · FR / EN</span>
+        <a href="mailto:contact@green-proof.org">contact@green-proof.org</a>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">
+      <span class="wordmark__text">GREENPROOF</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="assets/data/datasets.js"></script>
+  <script src="assets/data/layers.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/carte.js"></script>
+</body>
+</html>

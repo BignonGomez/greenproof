@@ -191,6 +191,7 @@
         ${restricted
           ? '<a class="btn btn--lime" href="mailto:contact@green-proof.org?subject=' + encodeURIComponent('Demande d\'accès ' + d.id) + '">Demander l\'accès <i class="arrow"></i></a>'
           : '<button type="button" class="btn btn--lime" disabled title="Téléchargement disponible à l\'ouverture du pilote">Télécharger <i class="arrow"></i></button>'}
+        ${(window.GP_LAYERS || []).filter((l) => l.dataset === d.id).map((l) => `<a class="btn btn--white" href="carte.html?layer=${encodeURIComponent(l.id)}">Voir sur la carte <i class="arrow"></i></a>`).join('')}
         <button type="button" class="btn btn--white" data-copy="${esc(d.id)}">Copier le lien</button>
       </div>
       <p class="sheet__note">${restricted ? '' : 'Le téléchargement sera disponible à l\'ouverture du pilote.'}</p>`;
