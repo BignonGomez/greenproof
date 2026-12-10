@@ -2,3 +2,6 @@ reference/
 .claude/
 Thumbs.db
 .DS_Store
+
+# Données de travail : jamais publiées sans validation des droits
+donnees/

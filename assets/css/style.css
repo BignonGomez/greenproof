@@ -1266,7 +1266,7 @@ mark { background: var(--lime); color: inherit; border-radius: 3px; padding: 0 2
 /* =========================================================
    Page À propos
    ========================================================= */
-.pillars { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.pillars { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
 .pillars li { padding: 28px 24px 8px 0; display: grid; gap: 8px; align-content: start; }
 .pillars li + li { padding-left: 24px; border-left: 1px solid var(--line); }
 .pillars__n { font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -1338,7 +1338,7 @@ mark { background: var(--lime); color: inherit; border-radius: 3px; padding: 0 2
 }
 @media (max-width: 860px) {
   .pillars { grid-template-columns: 1fr 1fr; }
-  .pillars li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .pillars li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .pillars li:nth-child(n+3) { border-top: 1px solid var(--line); }
   .nots__grid { grid-template-columns: 1fr; gap: 32px; }
   .facts { grid-template-columns: 1fr; }
