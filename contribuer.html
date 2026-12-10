@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contribuer — GreenProof</title>
+  <meta name="description" content="Déposez vos données environnementales grâce à un parcours guidé. Chaque contribution est contrôlée avant publication." />
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="page-contribuer">
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="logo" aria-label="GreenProof — Accueil">
+        <img class="logo__img" src="assets/img/logo.svg" alt="" width="32" height="32" />
+        <span class="logo__text">GreenProof</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="carte.html">Carte</a>
+        <a href="indicateurs.html">Indicateurs</a>
+        <a href="ressources.html">Ressources</a>
+        <a href="index.html#apropos">À propos</a>
+        <a href="contribuer.html" class="btn btn--lime nav__cta-mobile" aria-current="page">Contribuer <i class="arrow"></i></a>
+      </nav>
+
+      <a href="contribuer.html" class="btn btn--lime nav__cta" aria-current="page">Contribuer <i class="arrow"></i></a>
+
+      <button class="nav__burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ EN-TÊTE ============ -->
+    <section class="hero hero--page hero--compact">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="reveal">
+            <span class="tag">Contribuer</span>
+            <h1 class="hero__title hero__title--page">Partager vos données</h1>
+          </div>
+          <div class="hero__side reveal" style="--d:.1s">
+            <p>Un parcours guidé en six étapes pour décrire et déposer vos données. Aucune contribution n'est publiée automatiquement : chacune est contrôlée avant publication.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice" role="note">
+      <div class="container notice__inner">
+        <span class="badge badge--pilot">Pilote</span>
+        <p>Pendant la phase de conception, la contribution se termine par un <strong>e-mail pré-rempli</strong> vers l'équipe. Vos réponses restent sur votre appareil jusqu'à cet envoi.</p>
+      </div>
+    </div>
+
+    <!-- ============ PARCOURS ============ -->
+    <section class="wizard">
+      <div class="container wizard__grid">
+
+        <aside class="stepper" aria-label="Étapes du dépôt">
+          <ol id="stepper"></ol>
+          <p class="stepper__draft" id="draftInfo" hidden>Brouillon enregistré sur cet appareil.
+            <button type="button" id="draftClear">Effacer</button></p>
+        </aside>
+
+        <div class="wcard">
+          <form id="contribForm" novalidate>
+
+            <!-- Étape 1 -->
+            <fieldset class="wstep" data-step="1" data-title="Vous">
+              <legend><span class="wstep__n">Étape 1 sur 6</span>Qui êtes-vous ?</legend>
+              <p class="wstep__intro">Ces informations permettent à l'équipe de vous recontacter pendant les contrôles.</p>
+              <div class="fgrid">
+                <div class="field"><label for="f-name">Nom et prénom <b>*</b></label><input id="f-name" name="name" required autocomplete="name" /></div>
+                <div class="field"><label for="f-email">E-mail <b>*</b></label><input id="f-email" name="email" type="email" required autocomplete="email" /></div>
+                <div class="field"><label for="f-org">Organisation <b>*</b></label><input id="f-org" name="org" required autocomplete="organization" placeholder="ONG, laboratoire, université, service public…" /></div>
+                <div class="field"><label for="f-kind">Vous êtes <b>*</b></label>
+                  <select id="f-kind" name="kind" required>
+                    <option value="">Choisir…</option>
+                    <option>ONG ou association</option>
+                    <option>Chercheur ou laboratoire</option>
+                    <option>Université ou étudiant</option>
+                    <option>Institution publique</option>
+                    <option>Bailleur ou partenaire</option>
+                    <option>Expert ou bureau d'études</option>
+                    <option>Citoyen ou communauté</option>
+                  </select>
+                </div>
+                <div class="field field--full"><label for="f-role">Fonction <span class="opt">facultatif</span></label><input id="f-role" name="role" autocomplete="organization-title" /></div>
+              </div>
+            </fieldset>
+
+            <!-- Étape 2 -->
+            <fieldset class="wstep" data-step="2" data-title="Les données" hidden>
+              <legend><span class="wstep__n">Étape 2 sur 6</span>Décrivez le jeu de données</legend>
+              <div class="fgrid">
+                <div class="field field--full"><label for="f-title">Titre <b>*</b></label><input id="f-title" name="title" required placeholder="Ex. : Suivi des plantations d'alignement, Abomey-Calavi" /></div>
+                <div class="field field--full"><label for="f-summary">Résumé <b>*</b></label>
+                  <textarea id="f-summary" name="summary" rows="3" required minlength="30" placeholder="Ce que contiennent les données, en deux ou trois phrases."></textarea>
+                  <span class="hint">30 caractères minimum.</span></div>
+                <div class="field"><label for="f-theme">Thème <b>*</b></label>
+                  <select id="f-theme" name="theme" required>
+                    <option value="">Choisir…</option>
+                    <option>Forêts et couvert arboré</option><option>Biodiversité</option><option>Eau</option>
+                    <option>Sols</option><option>Climat</option><option>Littoral et mangroves</option><option>Autre</option>
+                  </select></div>
+                <div class="field"><label for="f-source">Type de source <b>*</b></label>
+                  <select id="f-source" name="source" required>
+                    <option value="">Choisir…</option>
+                    <option>Mesures de terrain</option><option>Inventaire</option><option>Images satellitaires</option>
+                    <option>Relevés GPS</option><option>Observations communautaires</option><option>Rapport</option><option>Autre</option>
+                  </select></div>
+                <div class="field"><label for="f-place">Territoire couvert <b>*</b></label><input id="f-place" name="place" required list="places" placeholder="Commune, département, pays…" />
+                  <datalist id="places"><option value="Bénin"></option><option value="Afrique de l'Ouest"></option><option value="Atlantique (Bénin)"></option><option value="Littoral (Bénin)"></option><option value="Togo"></option><option value="Burkina Faso"></option></datalist></div>
+                <div class="field field--period">
+                  <span class="label">Période couverte <b>*</b></span>
+                  <div class="period">
+                    <label>De <input id="f-from" name="from" type="number" min="1950" max="2100" inputmode="numeric" required /></label>
+                    <label>À <input id="f-to" name="to" type="number" min="1950" max="2100" inputmode="numeric" required /></label>
+                  </div>
+                </div>
+                <fieldset class="field field--full">
+                  <legend class="label">Format(s) <b>*</b></legend>
+                  <div class="checks" id="f-formats">
+                    <label class="pill"><input type="checkbox" name="formats" value="CSV" /><span>CSV</span></label>
+                    <label class="pill"><input type="checkbox" name="formats" value="GeoJSON" /><span>GeoJSON</span></label>
+                    <label class="pill"><input type="checkbox" name="formats" value="GeoTIFF" /><span>GeoTIFF</span></label>
+                    <label class="pill"><input type="checkbox" name="formats" value="Shapefile" /><span>Shapefile</span></label>
+                    <label class="pill"><input type="checkbox" name="formats" value="PDF" /><span>PDF</span></label>
+                    <label class="pill"><input type="checkbox" name="formats" value="Excel (XLSX)" /><span>Excel (XLSX)</span></label>
+                    <label class="pill"><input type="checkbox" name="formats" value="Autre" /><span>Autre</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </fieldset>
+
+            <!-- Étape 3 -->
+            <fieldset class="wstep" data-step="3" data-title="Méthode" hidden>
+              <legend><span class="wstep__n">Étape 3 sur 6</span>Méthode et limites</legend>
+              <p class="wstep__intro">Ces éléments conditionnent la revue scientifique. Soyez concret : matériel, protocole, dates, lacunes.</p>
+              <div class="fgrid">
+                <div class="field field--full"><label for="f-method">Méthode de collecte ou de production <b>*</b></label>
+                  <textarea id="f-method" name="method" rows="4" required minlength="30"></textarea><span class="hint">30 caractères minimum.</span></div>
+                <div class="field field--full"><label for="f-units">Unités utilisées <span class="opt">facultatif</span></label><input id="f-units" name="units" placeholder="Ex. : hauteur (m), taux de survie (%)" /></div>
+                <div class="field field--full"><label for="f-limits">Limites et incertitudes connues <b>*</b></label>
+                  <textarea id="f-limits" name="limits" rows="3" required placeholder="Lacunes, biais d'échantillonnage, précision des mesures…"></textarea></div>
+                <fieldset class="field field--full">
+                  <legend class="label">Les données contiennent-elles des informations sensibles ? <b>*</b></legend>
+                  <p class="hint">Positions précises d'espèces menacées, données personnelles, savoirs ou données de communautés.</p>
+                  <div class="checks">
+                    <label class="pill"><input type="radio" name="sensitive" value="Non" required /><span>Non</span></label>
+                    <label class="pill"><input type="radio" name="sensitive" value="Oui" /><span>Oui</span></label>
+                    <label class="pill"><input type="radio" name="sensitive" value="Je ne sais pas" /><span>Je ne sais pas</span></label>
+                  </div>
+                </fieldset>
+                <div class="field field--full" id="sensitiveMore" hidden><label for="f-sensitive-desc">Précisez la nature des informations sensibles <b>*</b></label>
+                  <textarea id="f-sensitive-desc" name="sensitiveDesc" rows="2"></textarea>
+                  <span class="hint">Elles ne seront pas publiées par défaut : agrégation ou accès restreint.</span></div>
+                <label class="check-line field--full"><input type="checkbox" name="community" value="Oui" /><span>Les données sont issues de communautés : leur gouvernance suit les principes CARE.</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Étape 4 -->
+            <fieldset class="wstep" data-step="4" data-title="Droits" hidden>
+              <legend><span class="wstep__n">Étape 4 sur 6</span>Droits, licence et accès</legend>
+              <div class="fgrid">
+                <fieldset class="field field--full">
+                  <legend class="label">Droits de partage <b>*</b></legend>
+                  <div class="radios">
+                    <label class="radio"><input type="radio" name="rights" value="Je suis le producteur des données" required /><span>Je suis le producteur des données</span></label>
+                    <label class="radio"><input type="radio" name="rights" value="J'ai l'autorisation du producteur" /><span>J'ai l'autorisation du producteur</span></label>
+                    <label class="radio"><input type="radio" name="rights" value="Je ne sais pas, à vérifier" /><span>Je ne sais pas : le contrôle administratif m'aidera à vérifier</span></label>
+                  </div>
+                </fieldset>
+                <div class="field"><label for="f-licence">Licence souhaitée <b>*</b></label>
+                  <select id="f-licence" name="licence" required>
+                    <option value="">Choisir…</option>
+                    <option value="CC BY 4.0">CC BY 4.0 : réutilisation libre avec attribution</option>
+                    <option value="CC BY-NC 4.0">CC BY-NC 4.0 : sans usage commercial</option>
+                    <option value="ODbL">ODbL : base de données ouverte, partage à l'identique</option>
+                    <option value="Restreinte">Restreinte : sur autorisation</option>
+                    <option value="À définir">Je ne sais pas : à définir ensemble</option>
+                  </select>
+                  <a class="hint hint--link" href="ressources.html?q=licence" target="_blank" rel="noopener">Comprendre les licences</a></div>
+                <fieldset class="field">
+                  <legend class="label">Accès souhaité <b>*</b></legend>
+                  <div class="checks">
+                    <label class="pill"><input type="radio" name="access" value="Public" required /><span>Public</span></label>
+                    <label class="pill"><input type="radio" name="access" value="Restreint" /><span>Restreint</span></label>
+                    <label class="pill"><input type="radio" name="access" value="Privé" /><span>Privé</span></label>
+                  </div>
+                </fieldset>
+                <div class="field field--full"><label for="f-citation">Citation souhaitée <span class="opt">facultatif</span></label><input id="f-citation" name="citation" placeholder="Auteurs (année). Titre. Organisation." /></div>
+              </div>
+            </fieldset>
+
+            <!-- Étape 5 -->
+            <fieldset class="wstep" data-step="5" data-title="Fichiers" hidden>
+              <legend><span class="wstep__n">Étape 5 sur 6</span>Fichiers</legend>
+              <p class="wstep__intro">Pendant le pilote, les fichiers ne sont pas téléversés ici : joignez-les à l'e-mail final ou indiquez un lien de partage. Sélectionner des fichiers sert à en préparer la liste.</p>
+              <div class="fgrid">
+                <div class="field field--full">
+                  <span class="label">Fichiers à joindre</span>
+                  <label class="drop" for="f-files">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                    <span><strong>Choisir des fichiers</strong> ou les glisser ici</span>
+                    <span class="hint">Ils restent sur votre appareil.</span>
+                  </label>
+                  <input id="f-files" type="file" multiple class="sr-only" />
+                  <ul class="files" id="fileList"></ul>
+                </div>
+                <div class="field field--full"><label for="f-link">Lien de partage <span class="opt">facultatif</span></label>
+                  <input id="f-link" name="link" type="url" placeholder="https://… (Drive, Dropbox, dépôt institutionnel…)" />
+                  <span class="hint">Ajoutez au moins un fichier ou un lien.</span></div>
+              </div>
+            </fieldset>
+
+            <!-- Étape 6 -->
+            <fieldset class="wstep" data-step="6" data-title="Vérification" hidden>
+              <legend><span class="wstep__n">Étape 6 sur 6</span>Vérifier et envoyer</legend>
+              <div class="recap" id="recap"></div>
+              <label class="check-line"><input type="checkbox" name="consent" required /><span>J'accepte que ces informations soient utilisées par l'équipe GreenProof pour examiner ma contribution et me recontacter. <b>*</b></span></label>
+            </fieldset>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+
+            <div class="wnav">
+              <button type="button" class="btn btn--white" id="prevBtn" hidden>← Retour</button>
+              <button type="submit" class="btn btn--lime" id="nextBtn">Continuer <i class="arrow"></i></button>
+            </div>
+          </form>
+
+          <!-- Confirmation -->
+          <div class="done" id="done" hidden tabindex="-1">
+            <span class="badge badge--valide">Contribution prête</span>
+            <h2>Votre identifiant de suivi</h2>
+            <p class="done__id" id="doneId">—</p>
+            <p>Conservez cet identifiant : il sert à suivre votre contribution.</p>
+            <ol class="track" id="track"></ol>
+            <div class="done__box">
+              <h3>Dernière étape : envoyer</h3>
+              <p>Cliquez ci-dessous pour ouvrir un e-mail pré-rempli vers <strong>contact@green-proof.org</strong>. <span id="doneFiles"></span></p>
+              <div class="done__actions">
+                <a class="btn btn--lime" id="mailBtn" href="#">Ouvrir l'e-mail pré-rempli <i class="arrow"></i></a>
+                <button type="button" class="btn btn--white" id="jsonBtn">Télécharger le récapitulatif (.json)</button>
+                <button type="button" class="btn btn--white" id="copyBtn">Copier le récapitulatif</button>
+              </div>
+            </div>
+            <button type="button" class="linkbtn" id="newBtn">Commencer une nouvelle contribution</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENSUITE ============ -->
+    <section class="statuses">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="tag">Après l'envoi</span>
+          <h2>Ce qui se passe ensuite</h2>
+          <p>Chaque contribution suit six étapes. Vous êtes informé à chacune d'elles.</p>
+        </header>
+        <ol class="flow" id="flow">
+          <li class="reveal"><span>1</span><h3>Soumission</h3><p>Vous déposez vos données et recevez un identifiant.</p></li>
+          <li class="reveal" style="--d:.05s"><span>2</span><h3>Contrôle administratif</h3><p>Source, droits de partage et licence.</p></li>
+          <li class="reveal" style="--d:.1s"><span>3</span><h3>Contrôle technique</h3><p>Format, unités, coordonnées, doublons.</p></li>
+          <li class="reveal" style="--d:.15s"><span>4</span><h3>Revue scientifique</h3><p>Méthode, cohérence, limites.</p></li>
+          <li class="reveal" style="--d:.2s"><span>5</span><h3>Publication</h3><p>Publique, restreinte ou privée, avec ou sans réserve.</p></li>
+          <li class="reveal" style="--d:.25s"><span>6</span><h3>Suivi</h3><p>Correction, mise à jour ou retrait, avec historique conservé.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ AUTRES FAÇONS ============ -->
+    <section class="res-sec">
+      <div class="container">
+        <header class="res-head reveal">
+          <h2>Autres façons de participer</h2>
+          <p>Vous représentez une organisation, un laboratoire ou une université ? Vous êtes chercheur, expert SIG ou évaluateur ?</p>
+        </header>
+        <div class="status-grid status-grid--3">
+          <article class="status-card reveal">
+            <span class="feature__icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5m1-5c3 0 5 2 5 4"/></svg></span>
+            <h3>Devenir partenaire</h3>
+            <p>Organisations, bailleurs, universités : construisons ensemble le pilote et ses premiers jeux de données.</p>
+            <a class="btn btn--white btn--sm" href="mailto:contact@green-proof.org?subject=Devenir%20partenaire">Nous écrire <i class="arrow"></i></a>
+          </article>
+          <article class="status-card reveal" style="--d:.08s">
+            <span class="feature__icon"><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span>
+            <h3>Évaluer les contributions</h3>
+            <p>Chercheurs et experts : rejoignez le comité qui assure la revue scientifique des données déposées.</p>
+            <a class="btn btn--white btn--sm" href="mailto:contact@green-proof.org?subject=Rejoindre%20les%20%C3%A9valuateurs">Proposer ma candidature <i class="arrow"></i></a>
+          </article>
+          <article class="status-card reveal" style="--d:.16s">
+            <span class="feature__icon"><svg viewBox="0 0 24 24"><path d="M9 20l-6-3V4l6 3 6-3 6 3v13l-6-3-6 3zM9 7v13m6-16v13"/></svg></span>
+            <h3>Apporter une expertise SIG</h3>
+            <p>Cartographie, traitement d'images satellitaires, indicateurs : aidez à transformer les données en outils de décision.</p>
+            <a class="btn btn--white btn--sm" href="mailto:contact@green-proof.org?subject=Expertise%20SIG">Nous écrire <i class="arrow"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="fbox fbox--intro">
+          <p><strong>Observer • Comprendre • Mesurer • Agir</strong><br />Des données environnementales fiables, traçables et utiles à la décision.</p>
+          <a href="contribuer.html" class="btn btn--lime btn--sm">Contribuer <i class="arrow"></i></a>
+        </div>
+        <div class="fbox">
+          <h4>Plateforme</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="catalogue.html">Catalogue</a></li>
+            <li><a href="carte.html">Carte</a></li>
+            <li><a href="indicateurs.html">Indicateurs</a></li>
+            <li><a href="ressources.html">Ressources</a></li>
+            <li><a href="contribuer.html" class="is-active">Contribuer</a></li>
+            <li><a href="index.html#apropos">À propos</a></li>
+          </ul>
+        </div>
+        <div class="fbox">
+          <h4>Nos principes</h4>
+          <ul>
+            <li>Traçabilité et transparence</li>
+            <li>Rigueur scientifique</li>
+            <li>Données FAIR</li>
+            <li>Respect des communautés (CARE)</li>
+            <li>Interopérabilité et formats ouverts</li>
+            <li>Accessibilité et sobriété</li>
+          </ul>
+        </div>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v1.6c.6-1 1.9-1.8 3.5-1.8 3 0 3.5 2 3.5 4.6V20h-4v-5.6c0-1.3 0-3-1.8-3S13 12.8 13 14.3V20h-3z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__bar">
+        <span>© <span id="year"></span> GreenProof · Projet en conception · FR / EN</span>
+        <a href="mailto:contact@green-proof.org">contact@green-proof.org</a>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">
+      <span class="wordmark__text">GREENPROOF</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/contribuer.js"></script>
+</body>
+</html>
