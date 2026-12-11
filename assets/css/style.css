@@ -1353,3 +1353,9 @@ mark { background: var(--lime); color: inherit; border-radius: 3px; padding: 0 2
   .person { grid-template-columns: 52px 1fr; padding: 20px; }
   .person__avatar { width: 52px; height: 52px; font-size: 17px; }
 }
+
+/* Fiche : fichiers téléchargeables */
+.sheet__files { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.sheet__files a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; font-weight: 600; transition: background .15s, border-color .15s; }
+.sheet__files a:hover { background: var(--mint); border-color: var(--forest); }
+.sheet__files span { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--forest); }

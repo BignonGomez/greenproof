@@ -267,6 +267,7 @@
     $('#indBadges').innerHTML =
       (ind.demoValues ? '<span class="badge badge--demo">Valeurs DÉMO</span>' : '') +
       (ind.proposed ? '<span class="badge badge--pilot">Proposé · à confirmer</span>' : '') +
+      (ind.status && window.GP_STATUS?.[ind.status] ? `<span class="badge badge--${ind.status}">${esc(window.GP_STATUS[ind.status].label)}</span>` : '') +
       `<span class="ds__id">${esc(ind.theme)} · ${esc(ind.territory)}</span>`;
     $('#indTitle').textContent = ind.name;
     $('#indSub').textContent = ind.short;

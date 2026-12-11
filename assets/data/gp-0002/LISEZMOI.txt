@@ -1,0 +1,14 @@
+GP-0002 - Perte de couvert arboré au Bénin par département, 2001-2024
+Statut : publié avec réserve (revue scientifique en attente)
+
+Dérivé de : Hansen, M. C., et al. (2013). High-Resolution Global Maps of 21st-Century
+Forest Cover Change. Science 342, 850-853. DOI 10.1126/science.1244693.
+Global Forest Change 2000-2024 v1.12, licence CC BY 4.0.
+Limites : geoBoundaries gbOpen BEN ADM1 (domaine public).
+
+Seuils de couvert arboré en 2000 : 10 % et 30 % (colonne seuil_couvert_pct).
+Surfaces en hectares. Perte brute : les regains ne sont pas déduits.
+Une perte de couvert arboré n'est pas forcément une déforestation.
+
+Citation : GreenProof (2026). Perte de couvert arboré au Bénin par département,
+2001-2024. Dérivé de Hansen et al. (2013), GFC v1.12, CC BY 4.0.

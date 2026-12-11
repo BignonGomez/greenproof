@@ -89,7 +89,7 @@
               color: '#fff', weight: 1.5, fillColor: color(f.properties), fillOpacity: 0.9
             })),
         style: (f) => ({
-          color: color(f.properties), weight: 1.5,
+          color: layer.strokeColor || color(f.properties), weight: 1.5,
           fillColor: color(f.properties),
           fillOpacity: layer.fillBy ? layer.fillBy(f.properties) : 0.35
         }),

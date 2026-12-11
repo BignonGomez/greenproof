@@ -190,11 +190,14 @@
       <div class="sheet__actions">
         ${restricted
           ? '<a class="btn btn--lime" href="mailto:contact@green-proof.org?subject=' + encodeURIComponent('Demande d\'accès ' + d.id) + '">Demander l\'accès <i class="arrow"></i></a>'
+          : d.files?.length ? ''
           : '<button type="button" class="btn btn--lime" disabled title="Téléchargement disponible à l\'ouverture du pilote">Télécharger <i class="arrow"></i></button>'}
-        ${(window.GP_LAYERS || []).filter((l) => l.dataset === d.id).map((l) => `<a class="btn btn--white" href="carte.html?layer=${encodeURIComponent(l.id)}">Voir sur la carte <i class="arrow"></i></a>`).join('')}
+        ${(() => { const ls = (window.GP_LAYERS || []).filter((l) => l.dataset === d.id); return ls.length ? `<a class="btn btn--white" href="carte.html?layers=${ls.map((l) => encodeURIComponent(l.id)).join(',')}">Voir sur la carte <i class="arrow"></i></a>` : ''; })()}
         <button type="button" class="btn btn--white" data-copy="${esc(d.id)}">Copier le lien</button>
       </div>
-      <p class="sheet__note">${restricted ? '' : 'Le téléchargement sera disponible à l\'ouverture du pilote.'}</p>`;
+      ${d.files?.length ? `<h3>Télécharger</h3><ul class="sheet__files">${d.files.map((f) => `<li><a href="${esc(f.href)}" download>${esc(f.label)}<span aria-hidden="true">↓</span></a></li>`).join('')}</ul>
+      <p class="sheet__note">Licence ${esc(d.licence)} : merci de citer la source (voir « Citation suggérée »).</p>`
+      : `<p class="sheet__note">${restricted ? '' : 'Le téléchargement sera disponible à l\'ouverture du pilote.'}</p>`}`;
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
     if (push) history.replaceState(null, '', location.pathname + location.search + '#' + encodeURIComponent(id));

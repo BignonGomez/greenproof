@@ -52,6 +52,27 @@
       note: 'Tuiles officielles Global Forest Change v1.12. Une perte ne distingue pas déforestation, exploitation ou perturbation naturelle.'
     },
     {
+      id: 'gfc-departements',
+      dataset: 'GP-0002',
+      name: 'Perte de couvert par département (2001–2024)',
+      group: 'Forêts et couvert arboré',
+      kind: 'geojson',
+      style: { color: '#d2622a' },
+      strokeColor: '#ffffff',
+      visible: false,
+      opacity: 0.75,
+      legend: [
+        { color: '#fbe3cf', label: 'Moins de 5 % du couvert 2000 perdu' },
+        { color: '#f2a66e', label: '5 à 10 %' },
+        { color: '#d2622a', label: '10 à 15 %' },
+        { color: '#8a3410', label: '15 % ou plus' }
+      ],
+      colorBy: (p) => { const v = p['Part du couvert 2000 perdue, seuil 10 % (%)']; return v < 5 ? '#fbe3cf' : v < 10 ? '#f2a66e' : v < 15 ? '#d2622a' : '#8a3410'; },
+      fillBy: () => 0.75,
+      note: 'Seuil de couvert arboré en 2000 : 10 %. Publié avec réserve. Une perte n\'est pas forcément une déforestation ; les regains ne sont pas déduits.',
+      data: (window.GP_GFC || {}).departements || { type: 'FeatureCollection', features: [] }
+    },
+    {
       id: 'pilote-abomey-calavi',
       dataset: 'GP-0001',
       name: 'Zone du pilote — Abomey-Calavi',
