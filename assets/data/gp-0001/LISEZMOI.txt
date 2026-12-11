@@ -1,0 +1,15 @@
+GP-0001 - Plantations d'alignement des rues aménagées d'Abomey-Calavi (2026)
+Statut : publié avec réserve. Licence : CC BY 4.0.
+Source : données d'un mémoire de fin d'études ; contributeur Kpokan Bignon Gomez.
+
+Seuls des résultats agrégés sont publiés :
+- inventaire_* : 441 arbres inventoriés (7-20 juillet 2026), 439 identifiés à l'espèce ;
+  indices de Shannon (base 2) et de Pielou, origine, état sanitaire, protection.
+- menages_* : questionnaire auprès de 64 ménages riverains (26 juin - 1er août 2026),
+  tableaux produits par le script R de l'étude. Aucune donnée personnelle.
+- axes_synthese.geojson : un point par axe (centre des relevés).
+Les positions des arbres individuels et les réponses individuelles ne sont pas publiées.
+
+Citation (provisoire, auteur et établissement à préciser) : Plantations d'alignement
+des rues aménagées d'Abomey-Calavi : inventaire floristique et perceptions des ménages
+riverains (2026). Données de mémoire de fin d'études, publiées par GreenProof, CC BY 4.0.

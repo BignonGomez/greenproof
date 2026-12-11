@@ -75,16 +75,20 @@
     {
       id: 'pilote-abomey-calavi',
       dataset: 'GP-0001',
-      name: 'Zone du pilote — Abomey-Calavi',
+      name: 'Plantations d\'alignement : synthèse par axe (Abomey-Calavi)',
       group: 'Forêts et couvert arboré',
       kind: 'geojson',
       style: { color: '#2f3a22' },
       visible: true,
-      legend: [{ color: '#2f3a22', label: 'Emplacement indicatif de la zone de suivi', shape: 'pin' }],
-      note: 'Emplacement indicatif. Les données de terrain seront affichées après confirmation des droits de partage.',
-      data: { type: 'FeatureCollection', features: [
-        pt(6.448, 2.355, { Zone: 'Commune d\'Abomey-Calavi', Contenu: 'Suivi des plantations d\'alignement', État: 'Données à venir' })
-      ] }
+      legend: [
+        { color: '#3d7a1e', label: '90 % ou plus des arbres en bon état' },
+        { color: '#c98a12', label: '50 à 90 %' },
+        { color: '#b3261e', label: 'Moins de 50 %' }
+      ],
+      colorBy: (p) => { const v = p['En bon état (%)']; return v >= 90 ? '#3d7a1e' : v >= 50 ? '#c98a12' : '#b3261e'; },
+      radiusBy: (p) => 6 + Math.sqrt(p['Arbres inventoriés']),
+      note: 'Un point par axe, placé au centre des relevés ; taille proportionnelle au nombre d\'arbres. Les positions des arbres individuels ne sont pas publiées. Inventaire de juillet 2026, publié avec réserve.',
+      data: (window.GP_AC || {}).axes || { type: 'FeatureCollection', features: [] }
     },
 
     /* ---------- Couches DÉMO (fictives) ---------- */

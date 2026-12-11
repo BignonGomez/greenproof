@@ -192,7 +192,7 @@
           ? '<a class="btn btn--lime" href="mailto:contact@green-proof.org?subject=' + encodeURIComponent('Demande d\'accès ' + d.id) + '">Demander l\'accès <i class="arrow"></i></a>'
           : d.files?.length ? ''
           : '<button type="button" class="btn btn--lime" disabled title="Téléchargement disponible à l\'ouverture du pilote">Télécharger <i class="arrow"></i></button>'}
-        ${(() => { const ls = (window.GP_LAYERS || []).filter((l) => l.dataset === d.id); return ls.length ? `<a class="btn btn--white" href="carte.html?layers=${ls.map((l) => encodeURIComponent(l.id)).join(',')}">Voir sur la carte <i class="arrow"></i></a>` : ''; })()}
+        ${(() => { const ls = (window.GP_LAYERS || []).filter((l) => l.dataset === d.id); return ls.length ? `<a class="btn btn--white" href="carte.html?layer=${encodeURIComponent(ls[ls.length - 1].id)}${ls.length > 1 ? '&layers=' + ls.map((l) => encodeURIComponent(l.id)).join(',') : ''}">Voir sur la carte <i class="arrow"></i></a>` : ''; })()}
         <button type="button" class="btn btn--white" data-copy="${esc(d.id)}">Copier le lien</button>
       </div>
       ${d.files?.length ? `<h3>Télécharger</h3><ul class="sheet__files">${d.files.map((f) => `<li><a href="${esc(f.href)}" download>${esc(f.label)}<span aria-hidden="true">↓</span></a></li>`).join('')}</ul>

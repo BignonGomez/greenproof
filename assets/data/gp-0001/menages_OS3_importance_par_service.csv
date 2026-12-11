@@ -1,0 +1,21 @@
+"service","niveau","n","pct"
+"Alimentation (fruits)","Peu important",2,3.1
+"Alimentation (fruits)","Sans importance",61,95.3
+"Alimentation (fruits)","Très important",1,1.6
+"Artisanat / emballage","Peu important",1,1.6
+"Artisanat / emballage","Sans importance",63,98.4
+"Bois énergie","Important",1,1.6
+"Bois énergie","Sans importance",63,98.4
+"Brise-vent / protection","Important",25,39.1
+"Brise-vent / protection","Peu important",2,3.1
+"Brise-vent / protection","Sans importance",37,57.8
+"Ombrage / régulation du microclimat","Important",15,23.4
+"Ombrage / régulation du microclimat","Sans importance",1,1.6
+"Ombrage / régulation du microclimat","Très important",48,75
+"Pharmacopée / usage médicinal","Important",15,23.4
+"Pharmacopée / usage médicinal","Peu important",1,1.6
+"Pharmacopée / usage médicinal","Sans importance",44,68.8
+"Pharmacopée / usage médicinal","Très important",4,6.2
+"Valeur esthétique du paysage","Important",42,65.6
+"Valeur esthétique du paysage","Peu important",1,1.6
+"Valeur esthétique du paysage","Très important",21,32.8
